@@ -436,31 +436,89 @@ class _GameScreenState extends State<GameScreen>
 
             const SizedBox(height: 18),
 
-            // Pastel Game Title Card
+            // Dreamy Sanrio Pastel Logo Badge
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: const Color(0xFF8CD5FF), width: 3),
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xF5FFFFFF),
+                    Color(0xF5FFF1F8),
+                    Color(0xF5EBF7FF),
+                  ],
+                ),
+                borderRadius: BorderRadius.circular(32),
+                border: Border.all(color: Colors.white, width: 3.5),
                 boxShadow: const [
                   BoxShadow(
-                    color: Color(0x284A3B52),
-                    blurRadius: 16,
+                    color: Color(0x407EC8F8),
+                    blurRadius: 18,
+                    spreadRadius: 1,
                     offset: Offset(0, 6),
+                  ),
+                  BoxShadow(
+                    color: Color(0x30FF8BB8),
+                    blurRadius: 10,
+                    offset: Offset(0, 2),
                   ),
                 ],
               ),
-              child: const Column(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    'HELLO SPRINT',
-                    style: TextStyle(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 1.8,
-                      color: Color(0xFF4BA3E3),
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      const Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD147), size: 20),
+                      const SizedBox(width: 8),
+                      _OutlinedLogoWord(
+                        text: 'HELLO',
+                        gradientColors: const [Color(0xFF56B4F5), Color(0xFF3A8DDE)],
+                        strokeColor: Colors.white,
+                        shadowColor: const Color(0x554BA3E3),
+                      ),
+                      const SizedBox(width: 8),
+                      _OutlinedLogoWord(
+                        text: 'SPRINT',
+                        gradientColors: const [Color(0xFFFF7EB3), Color(0xFFFF4D88)],
+                        strokeColor: Colors.white,
+                        shadowColor: const Color(0x55FF5E97),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFD147), size: 20),
+                    ],
+                  ),
+                  const SizedBox(height: 5),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 22,
+                        height: 2.5,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFB5E6FF),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      const Icon(Icons.favorite_rounded, size: 12, color: Color(0xFFFF8BB8)),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.star_rounded, size: 15, color: Color(0xFFFFCE45)),
+                      const SizedBox(width: 6),
+                      const Icon(Icons.favorite_rounded, size: 12, color: Color(0xFF7EC8F8)),
+                      const SizedBox(width: 8),
+                      Container(
+                        width: 22,
+                        height: 2.5,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFFFC5DC),
+                          borderRadius: BorderRadius.circular(4),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -826,6 +884,67 @@ class _GameScreenState extends State<GameScreen>
           ],
         ),
       ),
+    );
+  }
+}
+
+class _OutlinedLogoWord extends StatelessWidget {
+  const _OutlinedLogoWord({
+    required this.text,
+    required this.gradientColors,
+    required this.strokeColor,
+    required this.shadowColor,
+  });
+
+  final String text;
+  final List<Color> gradientColors;
+  final Color strokeColor;
+  final Color shadowColor;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      children: [
+        // Crisp white sticker outline + soft pastel drop shadow
+        Text(
+          text,
+          style: TextStyle(
+            fontSize: 27,
+            fontWeight: FontWeight.w900,
+            letterSpacing: 1.4,
+            foreground: Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = 5.5
+              ..strokeJoin = StrokeJoin.round
+              ..color = strokeColor,
+            shadows: [
+              Shadow(
+                color: shadowColor,
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+        ),
+        // Glossy pastel gradient fill
+        ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: gradientColors,
+          ).createShader(bounds),
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontSize: 27,
+              fontWeight: FontWeight.w900,
+              letterSpacing: 1.4,
+              color: Colors.white,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
