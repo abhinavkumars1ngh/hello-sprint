@@ -89,8 +89,8 @@ class WorldPainter extends CustomPainter {
       _drawRunner(canvas, size, horizonY);
     }
 
-    // 6. Chaser Cloud behind the player when stumbling
-    if (engine.chaserProximity > 0.04 && engine.phase != GamePhase.menu) {
+    // 6. Chaser fallback (on iOS, native SceneKit renders 3D Chowder Nano instead!)
+    if (!native3DActive && engine.chaserProximity > 0.04 && engine.phase != GamePhase.menu) {
       _drawChaser(canvas, size);
     }
 

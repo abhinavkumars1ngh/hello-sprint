@@ -117,6 +117,7 @@ class _GameScreenState extends State<GameScreen>
         'isSliding': _engine.isSliding,
         'runPhase': _engine.runAnimPhase,
         'trackScroll': _engine.trackScroll,
+        'chaserProximity': _engine.chaserProximity,
         'isMenu': _engine.phase == GamePhase.menu,
       }).catchError((_) {}),
     );

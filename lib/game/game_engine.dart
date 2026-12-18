@@ -447,7 +447,7 @@ class GameEngine {
     if (invulnerableTimer > 0.0) return;
 
     if (chaserProximity > 0.35) {
-      _handleFatalHit('Caught by the Cinnamon Cloud! ($reason)');
+      _handleFatalHit('Caught by Chowder! ($reason)');
       return;
     }
 

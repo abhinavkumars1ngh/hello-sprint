@@ -52,6 +52,7 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
   private let scnView: SCNView
   private let scene: SCNScene
   private let characterAnchor: SCNNode
+  private let chaserAnchor: SCNNode
   private let bgRoot: SCNNode
   private let channel: FlutterMethodChannel
 
@@ -64,6 +65,7 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
     self.scnView = SCNView(frame: frame)
     self.scene = SCNScene()
     self.characterAnchor = SCNNode()
+    self.chaserAnchor = SCNNode()
     self.bgRoot = SCNNode()
     self.channel = FlutterMethodChannel(
       name: "sanrio_3d_runner/control",
@@ -74,6 +76,7 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
     setupScene()
     setupView()
     loadCharacter("cinnamoroll")
+    setupChaser()
     setupBackgroundFriends()
 
     channel.setMethodCallHandler { [weak self] call, result in
@@ -147,6 +150,15 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
 
     scene.rootNode.addChildNode(bgRoot)
     scene.rootNode.addChildNode(characterAnchor)
+    chaserAnchor.isHidden = true
+    scene.rootNode.addChildNode(chaserAnchor)
+  }
+
+  /// Loads Chowder Nano as the mischievous 3D villain chasing behind the player!
+  private func setupChaser() {
+    if let chowder = loadNormalizedModel(assetName: "chaser_chowder", targetMaxDim: 1.05, baseYaw: 0.0) {
+      chaserAnchor.addChildNode(chowder)
+    }
   }
 
   /// Loads Tuxedo Sam, Pompompurin 2, Pochacco, and the new Cinnamoroll onto floating 3D
@@ -359,12 +371,14 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
     let isSliding = (args["isSliding"] as? Bool) ?? false
     let runPhase = Float((args["runPhase"] as? Double) ?? 0.0)
     let trackScroll = Float((args["trackScroll"] as? Double) ?? 0.0)
+    let chaserProximity = Float((args["chaserProximity"] as? Double) ?? 0.0)
     let isMenu = (args["isMenu"] as? Bool) ?? false
 
     SCNTransaction.begin()
     SCNTransaction.disableActions = true
 
     if isMenu {
+      chaserAnchor.isHidden = true
       // Face camera on menu with adorable idle bounce & gentle turn
       let idleBounce = abs(sin(runPhase * 0.6)) * 0.12
       characterAnchor.position = SCNVector3(0, 0.95 + idleBounce, 1.4)
@@ -415,6 +429,24 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
       } else {
         let sq = sin(runPhase * 2.3) * 0.04
         characterAnchor.scale = SCNVector3(1.0 - sq, 1.0 + sq, 1.0 - sq)
+      }
+
+      // Show mischievous 3D Chowder Nano villain chasing right behind the runner!
+      if chaserProximity > 0.04 {
+        chaserAnchor.isHidden = false
+        let prox = max(0.0, min(1.0, chaserProximity))
+        let chaserZ: Float = 4.6 - prox * 2.85 // closes in from behind camera to right on your heels!
+        let chaserHover = 0.22 + abs(sin(runPhase * 1.4)) * 0.22
+        chaserAnchor.position = SCNVector3(worldX * 0.92, chaserHover, chaserZ)
+        chaserAnchor.eulerAngles = SCNVector3(
+          -0.18,
+          Float.pi + sin(runPhase * 1.3) * 0.24,
+          sin(runPhase * 1.3) * 0.14
+        )
+        let pulse = 1.0 + sin(runPhase * 2.6) * 0.05
+        chaserAnchor.scale = SCNVector3(pulse, pulse, pulse)
+      } else {
+        chaserAnchor.isHidden = true
       }
 
       // Scroll all 6 3D background Sanrio friends smoothly past both sides of the bridge!
