@@ -138,7 +138,7 @@ void main() {
     await tester.pumpWidget(const CinnamorollRunApp());
     await tester.pump(const Duration(milliseconds: 100));
 
-    expect(find.text('CINNAMOROLL'), findsOneWidget);
+    expect(find.text('HELLO SPRINT'), findsOneWidget);
     expect(find.text('RUN!'), findsOneWidget);
 
     await tester.tap(find.text('RUN!'));

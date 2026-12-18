@@ -1,4 +1,4 @@
-# Hello Sprint (Cinnamoroll Sky Café Run)
+# Hello Sprint
 
 An ultra-lightweight (< 100 MB total bundle, data, and cache) portrait-mode Flutter endless runner for **iOS** and **Android**, featuring **Cinnamoroll**, **Pompompurin**, and **Pochacco** running through a pastel Sanrio Sky Café collecting treats and dodging 3D-shaded patisserie obstacles.
 

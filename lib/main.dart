@@ -28,7 +28,7 @@ class CinnamorollRunApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Cinnamoroll Sky Café Run',
+      title: 'Hello Sprint',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,

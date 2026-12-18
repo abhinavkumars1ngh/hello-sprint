@@ -454,21 +454,12 @@ class _GameScreenState extends State<GameScreen>
               child: const Column(
                 children: [
                   Text(
-                    'CINNAMOROLL',
+                    'HELLO SPRINT',
                     style: TextStyle(
-                      fontSize: 28,
+                      fontSize: 30,
                       fontWeight: FontWeight.w900,
-                      letterSpacing: 1.4,
+                      letterSpacing: 1.8,
                       color: Color(0xFF4BA3E3),
-                    ),
-                  ),
-                  Text(
-                    'SKY CAFÉ RUN',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 3.0,
-                      color: Color(0xFFFF6B9D),
                     ),
                   ),
                 ],
