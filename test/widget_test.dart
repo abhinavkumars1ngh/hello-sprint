@@ -99,6 +99,18 @@ void main() {
       expect(selected, isTrue);
       expect(save.selectedCharacter, SanrioCharacterId.pompompurin);
     });
+
+    test('returnToMenu immediately clears screenShake and cameraTilt', () {
+      final engine = GameEngine(saveData: SaveData());
+      engine.startNewRun();
+      engine.screenShake = 0.8;
+      engine.cameraTilt = 0.2;
+      engine.returnToMenu();
+
+      expect(engine.phase, GamePhase.menu);
+      expect(engine.screenShake, 0.0);
+      expect(engine.cameraTilt, 0.0);
+    });
   });
 
   test('StorageService persists tiny JSON save cleanly', () async {

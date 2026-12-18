@@ -25,11 +25,12 @@ class WorldPainter extends CustomPainter {
 
     canvas.save();
 
-    // Screen shake + subtle banking tilt on lane switch / turn whip
-    if (engine.screenShake > 0.01) {
-      final mag = engine.screenShake * 10.0;
-      final sx = math.sin(engine.worldTime * 55.0) * mag;
-      final sy = math.cos(engine.worldTime * 67.0) * mag * 0.7;
+    // Brief screen shake ONLY during active gameplay or the initial collision bump — NEVER on Main Menu or Pause!
+    if ((engine.phase == GamePhase.playing || engine.phase == GamePhase.gameOver) &&
+        engine.screenShake > 0.01) {
+      final mag = engine.screenShake * 7.0;
+      final sx = math.sin(engine.worldTime * 42.0) * mag;
+      final sy = math.cos(engine.worldTime * 51.0) * mag * 0.65;
       canvas.translate(sx, sy);
     }
     final totalTilt = engine.cameraTilt + engine.turnSweep * 0.16;

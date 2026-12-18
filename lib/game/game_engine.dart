@@ -158,6 +158,9 @@ class GameEngine {
     pendingTurn = null;
     activePowerUps.clear();
     chaserProximity = 0.0;
+    screenShake = 0.0;
+    cameraTilt = 0.0;
+    turnSweep = 0.0;
   }
 
   // --- Controls ---
@@ -473,7 +476,7 @@ class GameEngine {
 
     phase = GamePhase.gameOver;
     gameOverReason = reason;
-    screenShake = 0.9;
+    screenShake = 0.45;
     onHaptic?.call(HapticKind.heavy);
 
     // Persist progress
@@ -679,6 +682,9 @@ class GameEngine {
   }
 
   void _updateEffects(double dt) {
+    if (screenShake > 0.0) {
+      screenShake = math.max(0.0, screenShake - dt * 2.4);
+    }
     for (final p in particles) {
       p.x += p.vx * dt;
       p.y += p.vy * dt;
