@@ -149,16 +149,16 @@ final class Sanrio3DRunnerPlatformView: NSObject, FlutterPlatformView {
     scene.rootNode.addChildNode(characterAnchor)
   }
 
-  /// Loads Tuxedo Sam, Pompompurin 2, Cinnamoroll, and Pochacco onto floating 3D
+  /// Loads Tuxedo Sam, Pompompurin 2, and Pochacco onto floating 3D
   /// pastel cloud-balcony pedestals flanking both sides of the sky-café boardwalk!
   private func setupBackgroundFriends() {
     let specs: [(file: String, targetDim: Float, side: Float)] = [
       ("bg_tuxedo_sam", 1.35, -1.0),
       ("bg_pompompurin_2", 1.45, 1.0),
-      ("cinnamoroll", 1.15, -1.0),
+      ("pochacco", 1.35, -1.0),
+      ("bg_tuxedo_sam", 1.35, 1.0),
+      ("bg_pompompurin_2", 1.45, -1.0),
       ("pochacco", 1.35, 1.0),
-      ("bg_tuxedo_sam", 1.35, -1.0),
-      ("bg_pompompurin_2", 1.45, 1.0),
     ]
 
     var loadedTemplates: [String: SCNNode] = [:]
