@@ -115,20 +115,11 @@ case "$TARGET" in
       --split-debug-info=build/debug-info
     check_size "build/ios/iphoneos/Runner.app" "iOS Release Runner.app"
 
-    DEVICE_ID=$(flutter devices --machine 2>/dev/null | python3 -c "
-import json, sys
-try:
-    devs = json.load(sys.stdin)
-    for d in devs:
-        if d.get('targetPlatform') == 'ios' and not d.get('emulator', False):
-            print(d['id'])
-            break
-except Exception:
-    pass
-" || true)
+    DEVICE_ID=$(xcrun devicectl list devices 2>/dev/null | awk '/iPhone/ && /available/ && !/simulated/ {for(i=1;i<=NF;i++) if($i ~ /^[0-9A-F]{8}-[0-9A-F]{16}$/ || $i ~ /^[0-9A-F-]{36}$/) {print $i; exit}}' || true)
 
     if [[ -n "$DEVICE_ID" ]]; then
-      echo "📲 Installing on iPhone ($DEVICE_ID)..."
+      echo "📲 Pairing & installing on iPhone ($DEVICE_ID)..."
+      xcrun devicectl manage pair --device "$DEVICE_ID" >/dev/null 2>&1 || true
       xcrun devicectl device install app --device "$DEVICE_ID" build/ios/iphoneos/Runner.app
       echo "🎮 Launching app..."
       xcrun devicectl device process launch --terminate-existing --device "$DEVICE_ID" com.sanrio.cinnarun.cinnamorollRun
